@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NLP4J | Example Server</title>
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/static/bootstrap.min.css">
+  <link rel="stylesheet" href="/static/nlp4j.css">
+  <script defer src="/static/nlp4j.js"></script>
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+<header class="navbar navbar-dark bg-dark">
+  <div class="container">
+    <div class="navbar-brand nlp4j-brand d-flex align-items-center flex-wrap">
+      <a href="https://nlp4j.org/" target="_blank" rel="noopener noreferrer" class="d-flex align-items-center text-white text-decoration-none">
+        <img src="/static/favicon.png" alt="" width="28" height="28" class="me-2 rounded">
+        <span>NLP4J</span>
+      </a>
+      <span class="text-secondary mx-2" aria-hidden="true">|</span>
+      <span>Example Server</span>
+    </div>
+  </div>
+</header>
+<main class="container py-4">
+  <nav class="nav nav-tabs mb-4" aria-label="Application navigation">
+    <a class="nav-link active" href="#playground" data-page="playground" aria-current="page">Playground</a>
+    <a class="nav-link" href="#api" data-page="api">API</a>
+    <a class="nav-link" href="#about" data-page="about">About</a>
+  </nav>
+  <section id="playground">
+    <h1 class="h3">Text Playground</h1>
+    <p class="text-muted">Demo: echo text and count Unicode code points. No NLP model.</p>
+    <form id="analysis-form">
+      <div class="mb-3"><label for="input-text" class="form-label">Input text</label>
+        <textarea class="form-control" id="input-text" rows="5" required>今日はいい天気です。</textarea></div>
+      <button class="btn btn-primary" id="execute" type="submit">Analyze</button>
+      <button class="btn btn-outline-secondary" id="clear" type="button">Clear</button>
+    </form>
+    <hr class="my-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+      <h2 class="h5 mb-0">Result (JSON)</h2>
+      <div><button type="button" class="btn btn-sm btn-outline-secondary" id="copy" disabled>Copy</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary" id="download" disabled>Download</button></div>
+    </div>
+    <p id="result-status" class="small text-muted" role="status">Results will appear here.</p>
+    <pre id="result" class="nlp4j-result bg-light border rounded p-3" tabindex="0"></pre>
+    <p id="action-status" class="small text-muted" role="status"></p>
+  </section>
+  <section id="api" hidden><h1 class="h3">REST API</h1>
+    <p><code>POST /api/v1/analyze</code></p><pre id="curl-example" class="nlp4j-code bg-light border rounded p-3"></pre>
+    <p><code>GET /api/v1/info</code> returns server information.</p>
+  </section>
+  <section id="about" hidden><h1 class="h3">About</h1><p>NLP4J Web UI reference demo.</p>
+    <pre id="server-info" class="nlp4j-code bg-light border rounded p-3"></pre>
+  </section>
+</main>
+<footer class="border-top bg-light py-3 mt-auto"><div class="container d-flex justify-content-between flex-wrap gap-2 small text-muted">
+  <span id="version">Example Server</span><span id="server-status" role="status">Connecting…</span>
+</div></footer>
+</body></html>

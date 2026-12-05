@@ -1,0 +1,8 @@
+/* NLP4J common layout; Bootstrap remains the design foundation. */
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; min-width: 0; }
+.nlp4j-result, .nlp4j-code { min-height: 4rem; max-height: 60vh; overflow: auto; }
+textarea { resize: vertical; }
+.nlp4j-brand { white-space: normal; }
+.nlp4j-brand a:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.nlp4j-brand img { flex-shrink: 0; }
